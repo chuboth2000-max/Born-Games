@@ -221,6 +221,44 @@ textarea{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--
 .wfx .wnm{font-size:34px;font-weight:900;color:var(--acc);word-break:break-all;opacity:0;animation:wpop .7s calc(var(--d) + .5s) both}
 .wfx .wsub2{font-size:20px;font-weight:700;opacity:0;animation:evf .6s calc(var(--d) + .9s) both}
 @media(prefers-reduced-motion:reduce){.cfw{display:none}}
+
+/* ===== 🧱 ブロックロード ===== */
+.bkr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:center;padding:24px 0 6px;border-bottom:1px dashed var(--line)}
+.bkr:last-child{border-bottom:0}.bkr.off{opacity:.4}
+.bkr.mine{background:linear-gradient(90deg,rgba(181,65,45,.10),transparent)}
+.bkr .pl{width:auto;min-width:0}
+.bkr .head{transform:scale(.72);transform-origin:50% 0;margin:0 auto -13px}
+.bkr .nm{font-size:11px}
+.bkq{min-width:0}.bks{margin-top:2px}
+.bkt{display:block;width:100%;max-height:62px}
+.tc-e{fill:var(--line);opacity:.35}.tc-d{fill:var(--mut);opacity:.5}
+.tc-t{fill:#1d1a17;font-size:7px;font-weight:700;font-family:system-ui,sans-serif}
+.tc-g1{fill:var(--fg)}.tc-g2{fill:var(--card);stroke:var(--fg);stroke-width:.6}
+.tc-in{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:2.6 1.6;animation:tcp .9s infinite alternate}
+@keyframes tcp{from{opacity:.35}to{opacity:1}}
+.bcs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.bcard{width:104px;padding:8px 6px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;cursor:pointer;transition:transform .1s;user-select:none;-webkit-user-select:none}
+.bcard.ro{cursor:default}
+.bcard.sel{transform:translateY(-6px);border-color:var(--acc);box-shadow:0 4px 0 var(--acc)}
+.bcard.dim{opacity:.45}
+.bcn{font-weight:700;font-size:15px;margin-bottom:4px}
+.bcw{display:flex;align-items:stretch;justify-content:center;gap:3px}
+.bca{display:grid;grid-template-rows:repeat(3,1fr);gap:3px;width:11px}
+.bca b{font-size:9px;line-height:1;display:flex;align-items:center;color:transparent}.bca b.on{color:var(--acc)}
+.bcg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;width:62px;height:62px}
+.bcg i{display:block;border-radius:4px}
+.bc1{background:var(--mut)}.bc0{background:var(--line);opacity:.35}
+.bok{color:#2e9d6d;font-weight:700}.bng{color:var(--mut)}
+.bchips{min-height:26px;margin-top:4px}
+.chip{display:inline-block;min-width:22px;height:20px;line-height:20px;border-radius:10px;color:#fff;font-size:11px;font-weight:700;padding:0 7px;margin:2px 1px;text-shadow:0 0 2px rgba(0,0,0,.5)}
+.bcard.rv{cursor:default;animation:bpop .4s var(--d) both}
+@keyframes bpop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.bcard.rv.ok{border-color:#2e9d6d}
+.bcard.rv.sink{animation:bpop .4s var(--d) both,bsink 1s calc(var(--d) + .9s) forwards}
+.bcard.rv.dup{border-color:var(--acc);animation:bpop .4s var(--d) both,sk .3s calc(var(--d) + .6s) 3}
+.bcard.rv.none{opacity:.55}
+@keyframes bsink{to{transform:translateY(10px) scale(.92);opacity:.4;filter:grayscale(1)}}
+@media(prefers-reduced-motion:reduce){.tc-in,.bcard.rv{animation:none}}
 </style></head><body><main><h1 style="display:flex;align-items:center;gap:10px"><span id="ttl">🎲 ゲームルーム</span> <button onclick="showRules()" style="font-size:13px">📖 ルール</button></h1><div class="wrap"><aside id="lcol" class="box side" style="display:none"><b>📜 ラウンドログ</b><div id="glog" class="slog"></div></aside><div id="center"><div id="app"></div>
 <div id="bar" class="box" style="display:none"><div id="chsel" class="row" style="margin-top:8px;display:none"></div><div id="emp" class="emo row" style="display:none;margin-top:8px;justify-content:center"><button onclick="emote('shake')">🙅 首振り</button><button onclick="emote('nod')">🙆 うなずき</button><span id="emos" class="row"></span></div><div id="cin" class="row" style="margin-top:8px;flex-wrap:nowrap"><button id="emt" type="button" onclick="empToggle()" aria-label="リアクションを開く" aria-expanded="false" style="flex:none;padding:9px 10px">😀</button><input id="ct" maxlength="40" placeholder="メッセージ（頭の上に吹き出しで表示）" style="flex:1;margin:0;width:auto" onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.keyCode!==229)sendChat()"><button class="p" onclick="sendChat()">送信</button></div></div></div><aside id="rcol" class="box side" style="display:none"><b>💬 チャット</b><div id="cview" class="row" style="display:none;gap:4px;margin:6px 0 0"></div><div id="clog" class="slog"></div></aside></div></main>
 <button id="sdt" onclick="sdToggle(true)" aria-label="チャットとログを開く"></button>
@@ -236,7 +274,18 @@ textarea{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--
 <li><b>最後の1人</b>：手札が残っている人が自分1人だけになったら、その人は宣言も手札の提出もできず、そのままトリガーを引きます。あがる人が何人出ても、この決着になるまでラウンドは続きます。</li>
 <li>罰はロシアンルーレット。各自の銃には弾が1発で、装填数（弾倉の数）は6から始まります。アウトになる確率は「1 ÷ 装填数」です。セーフだと装填数が1つ減って次は危険になり、あがったあと次の人に「嘘だ！」を宣言されなければ1つ増えて安全になります（最大6）。引くたびに確率で決まるので、前回セーフでも次はアウトになることがあります。当たると脱落します。</li>
 <li>罰の演出のあと、自動で次のラウンド（カードを配り直し）に進みます。最後まで生き残った1人が勝者です。</li>
-<li>画面下のボタンで、首振り・うなずき・絵文字・メッセージを送れます。入室前に顔画像を選ぶと、その顔が動きます。</li></ol></div><div id="rl-wolf"></div><div id="rl-one"></div>
+<li>画面下のボタンで、首振り・うなずき・絵文字・メッセージを送れます。入室前に顔画像を選ぶと、その顔が動きます。</li></ol></div><div id="rl-wolf"></div><div id="rl-one"></div><div id="rl-block" style="display:none"><ol><li>最大5人で遊びます。人間が5人に足りないときは、足りない人数分のCPUが自動で入ります（1人でも遊べます）。道は<b>左のスタートから右のゴールへ</b>のびていきます。スタート地点の高さ（上・中・下）は人によって違います。</li>
+<li><b>ブロックの選択</b>：毎ターン、3×3マスのブロックが複数提示されます。基本は5種類で、ときどき3〜6種類に変わります。欲しいブロックを1つ選んで「決める」を押します。全員が選び終わると、同時に結果が公開されます。</li>
+<li><b>かぶり判定（バッティング）</b>：同じブロックを2人以上が選ぶと「かぶり」になり、誰もそのブロックを手に入れられません（ブロックは消えます）。</li>
+<li><b>道の接続判定</b>：1人だけが選んだブロックは、その人の道の先端に置かれます。自分の道の出口（画面で点線の枠が付いている高さ）から、ブロックの中の塗られたマスを上下左右にたどって、反対側（右端）まで道が続いていれば「つながった」となり、道が1ブロック分のびます。スタート地点（既存の道）とつながっていないブロックは<b>沈んで無効</b>になり、その回は進めません。つながったときは、右端までたどり着けた高さが次の出口になります（出口が少ないほど、次につなげられるブロックも減ります）。</li>
+<li><b>勝利条件</b>：ターンを繰り返して道をつなげ、ロビーで決めた距離（ブロック数）に最初に到達した人の勝ちです。同じターンに複数人が到達したときは、同時優勝です。</li>
+<li><b>ゴールまでの距離</b>：ホストがロビーで3〜15ブロックから選べます（目安：1ブロックあたり約1.7ターン）。1ターンの制限時間（なし／20〜60秒）もロビーで設定でき、時間切れの人はその回は何も選ばなかった扱いになります。</li>
+<li><b>ブロックの形</b>：毎ターン、ランダムな並びのブロックが出ます。4ターンに1回は、3×3がすべて埋まったブロックなど、どの道にもつながるので競争率が高くなりそうなブロックが選択肢に入ります。</li>
+<li><b>CPU</b>：ランダムには選びません。自分の道につながるブロックを選び、ほかの人とかぶりにくいものを考えて選びます。ライバルがゴール直前のときは、邪魔をしてくることもあります。</li>
+<li>画面下のボタンで、首振り・うなずき・絵文字・メッセージを送れます。入室前に顔画像を選ぶと、その顔が動きます。</li></ol>
+<div style="margin-top:12px;font-weight:700">攻略のポイント</div>
+<ul><li><b>相手のつながるブロックを見極める</b>：「自分の道につながらないブロックは沈む」というルール上、他のプレイヤーにとって取る意味がない（＝選ばない）ブロックが存在します。各プレイヤーの現在の道を確認すると、競争率が低いブロックを推測できます。</li>
+<li><b>妨害の読み合い</b>：自分がゴールに近づいているときや、ライバルがリーチをかけているときは、あえて相手が欲しがっているブロックを選んで「かぶり」を狙い、相手の進行を止める駆け引きも有効です。</li></ul></div>
 <div style="text-align:center"><button class="p" onclick="$('#rules').style.display='none'">閉じる</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="supabase-config.js"></script>
@@ -258,9 +307,9 @@ async function act(fn){try{for(let i=0;i<10;i++){const sn=await ref.get();if(!sn
 async function enter(c,create,game){
  msg='';code=c;ref=db.doc('rooms/'+c);
  try{const sn=await ref.get();
-  if(create){if(sn.exists)return enter(rc(),true,game);if(!(await ref.set((game==='wolf'||game==='one')?newWolf(c,game==='one'?'one':'normal'):{code:c,game:'liar',host:me,phase:'lobby',players:[mk(0)],log:[]},0)))return enter(rc(),true,game)}
+  if(create){if(sn.exists)return enter(rc(),true,game);if(!(await ref.set(game==='block'?newBlock(c):(game==='wolf'||game==='one')?newWolf(c,game==='one'?'one':'normal'):{code:c,game:'liar',host:me,phase:'lobby',players:[mk(0)],log:[]},0)))return enter(rc(),true,game)}
   else{if(!sn.exists){msg='ルームが見つかりません';ref=null;return render()}
-   const s=sn.data();if((s.kicked||[]).includes(me)){msg='このルームには入室できません（ホストによりBANされています）';ref=null;return render()}{const q0=s.players.find(p=>p.id===me);if(q0&&q0.left){msg='この試合からは脱落・退出済みのため入室できません（次のゲームから参加できます）';ref=null;return render()}}if(!s.players.some(p=>p.id===me)){if(s.phase!=='lobby'||s.players.length>=(s.game==='wolf'?(s.mode==='one'?6:20):4)){msg='入室できません（満員、または開始済み）';ref=null;return render()}if(!s.players.length)s.host=me;const q=mk(s.players.length);q.color=[...Array(20).keys()].find(c=>!s.players.some(p=>p.color===c));s.players.push(q);if((await ref.set(s,sn.ver))===false)return enter(c,false,game)}}
+   const s=sn.data();if((s.kicked||[]).includes(me)){msg='このルームには入室できません（ホストによりBANされています）';ref=null;return render()}{const q0=s.players.find(p=>p.id===me);if(q0&&q0.left){msg='この試合からは脱落・退出済みのため入室できません（次のゲームから参加できます）';ref=null;return render()}}if(!s.players.some(p=>p.id===me)){if(s.phase!=='lobby'||s.players.length>=(s.game==='block'?B_MAXP:s.game==='wolf'?(s.mode==='one'?6:20):4)){msg='入室できません（満員、または開始済み）';ref=null;return render()}if(!s.players.length)s.host=me;const q=mk(s.players.length);q.color=[...Array(20).keys()].find(c=>!s.players.some(p=>p.color===c));s.players.push(q);if((await ref.set(s,sn.ver))===false)return enter(c,false,game)}}
  }catch(e){msg='入室に失敗：'+(e.message||e.code);ref=null;return render()}
  hbStart();eref=db.doc('emotes/'+c);eunsub=eref.onSnapshot(sn=>{const d=sn.exists?sn.data():null;if(d&&d.id!==me&&Math.abs(Date.now()-d.t)<10000)showEmote(d)},()=>{});
  unsub=ref.onSnapshot(onState,e=>{msg='同期エラー';render()});
@@ -302,9 +351,11 @@ function lvYes(){const m=lvMode;lv=false;if(m==='quit'){leave();return}
 function abortGame(){act(s=>{if(s.phase==='lobby'||s.host!==me)return false;
  s.players=s.players.filter(p=>!p.left);
  if(s.game==='wolf'){s.players.forEach(p=>{p.alive=true;p.role='villager';p.fin='villager';p.pair=''});s.phase='lobby';s.act={};s.votes={};s.inbox={};s.log=[];s.winners=[];s.winTxt='';s.ext=null;s.extSec=0;s.extDay=0;s.extUsed={};s.extRes=null;s.center=[];s.cands=null;s.rv=0;s.gid=(s.gid||0)+1}
+ else if(s.game==='block')bReset(s);
  else{s.players.forEach(p=>{p.hand=[];p.alive=true;p.pulls=0;p.ch=6});s.phase='lobby';s.rev=null;s.last=null;s.winner=null;s.log=[]}})}
 async function leave(){lv=false;
  await act(s=>{const i=s.players.findIndex(p=>p.id===me);if(i<0)return false;const p=s.players[i];
+  if(s.game==='block'){blockLeave(s,i,false);return}
   if(s.game==='wolf'){wolfLeave(s,i);return}
   if(s.phase==='lobby'){s.players.splice(i,1);if(s.host===me&&s.players.length)s.host=s.players[0].id;return}
   liarLeave(s,i,false)});
@@ -330,7 +381,7 @@ function kickBtn(p){if(!S||S.host!==me||p.id===me||p.left)return'';const lob=S.p
 function kickDo(id){kickAsk='';
  act(s=>{if(s.host!==me||id===me)return false;const i=s.players.findIndex(q=>q.id===id);if(i<0||s.players[i].left)return false;
   s.kicked=(s.kicked||[]).concat(id);s.kickedNames=Object.assign({},s.kickedNames||{},{[id]:s.players[i].name});
-  if(s.game==='wolf')wolfLeave(s,i,true);else liarLeave(s,i,true)});render()}
+  if(s.game==='block')blockLeave(s,i,true);else if(s.game==='wolf')wolfLeave(s,i,true);else liarLeave(s,i,true)});render()}
 /* ロビーで、ホストにだけ「BANした人」の一覧と解除ボタンを表示 */
 function banBox(){if(!S||S.host!==me||S.phase!=='lobby')return'';
  const k=(S.kicked||[]).filter(id=>/^[\w-]+$/.test(id));if(!k.length)return'';const nm=S.kickedNames||{};
@@ -806,16 +857,205 @@ function dayPanel(host){let x;const used=S.extUsed&&S.extUsed[me];
  if(S.mode==='one'||S.ext)x='';else if(used)x='あなたの延長申請権は使用済みです';else if(S.extDay===S.day)x='今日の延長申請は終了しました（延長は1日1回。否決された場合も次の議論まで使えません）';else if(wRemain()<=0)x='';else x='<button onclick="extReq()">⏱ 議論時間の延長を申請（匿名・1人1回）</button>';
  return`<div class="box"><b>☀️ 議論の時間です</b><div class="sm" style="margin-top:4px">チャットで話し合いましょう。時間が来ると自動で投票に移ります。${host?'':'（早める場合はホストが操作します）'}</div><div style="margin-top:8px">${x&&x[0]==='<'?x:'<span class="sm">'+x+'</span>'}</div></div>`}
 
-function showRules(){const g=ref&&S?(S.game==='wolf'?(S.mode==='one'?'one':'wolf'):'liar'):gsel;['liar','wolf','one'].forEach(k=>{$('#rl-'+k).style.display=k===g?'':'none'});$('#rules').style.display='flex'}
+/* ===== ブロックロード：中核ロジック（index.htmlへ埋め込む部分） ===== */
+const BFULL=511;
+/* マスク：ビット r*3+c（r=0が上段, c=0が左＝入口側, c=2が右＝出口側） */
+function bThrough(m,E){ /* E: 入口の行の配列。戻り値 {ok, reach, ex} */
+  let reach=0;const st=[];
+  for(const r of E){const b=r*3;if(m>>b&1){reach|=1<<b;st.push(b)}}
+  while(st.length){const b=st.pop(),r=b/3|0,c=b%3,nb=[];
+    if(r>0)nb.push(b-3);if(r<2)nb.push(b+3);if(c>0)nb.push(b-1);if(c<2)nb.push(b+1);
+    for(const x of nb)if((m>>x&1)&&!(reach>>x&1)){reach|=1<<x;st.push(x)}}
+  const ex=[];for(let r=0;r<3;r++)if(reach>>(r*3+2)&1)ex.push(r);
+  return{ok:ex.length>0,reach,ex}}
+const B_ALL=[...Array(512).keys()];
+const B_THR=B_ALL.filter(m=>bThrough(m,[0,1,2]).ok);
+const B_UNI=B_THR.filter(m=>[0,1,2].every(r=>bThrough(m,[r]).ok));
+const B_NORM=B_THR.filter(m=>!B_UNI.includes(m));
+
+/* ===== ブロックロード：進行ロジック ===== */
+const B_MAXP=5;
+const B_DISTS=[3,4,5,6,8,10,12,15];
+const B_SECS=[0,20,30,45,60];
+const B_HOT=B_UNI.filter(m=>{let n=0;for(let i=0;i<9;i++)n+=m>>i&1;return n>=7&&m!==BFULL});
+function bPop(m){let n=0;for(let i=0;i<9;i++)n+=m>>i&1;return n}
+function bRacers(s){return(s.order||[]).map(id=>s.cpus.find(c=>c.id===id)||s.players.find(p=>p.id===id)).filter(Boolean)}
+function bActive(s){return bRacers(s).filter(r=>!r.left)}
+function bHumans(s){return s.players.filter(p=>!p.left)}
+function bValidFor(s,r,m){const rd=s.road[r.id];return bThrough(m,rd.ex)}
+function bOfferCount(){const x=Math.random();return x<.09?3:x<.23?4:x<.87?5:6}
+function bGenOffers(s){
+  const hotG=(s.tn-1)/4|0;s.hot=s.hot||[];if(s.hot[hotG]===undefined)s.hot[hotG]=Math.random()*4|0;
+  const hot=s.hot[hotG]===(s.tn-1)%4,act=bActive(s);let best=null;
+  for(let t=0;t<40;t++){
+    const n=bOfferCount(),set=[];
+    if(hot){set.push(BFULL);if(n>=4&&Math.random()<.5){const x=B_HOT[Math.random()*B_HOT.length|0];if(!set.includes(x))set.push(x)}}
+    const pool=shuffle(B_NORM.slice());
+    while(set.length<n&&pool.length){const x=pool.pop();if(!set.includes(x))set.push(x)}
+    shuffle(set);best=set;
+    /* どの人にも、つながるブロックが最低1つはあるようにする（詰み防止） */
+    if(act.every(r=>set.some(m=>bValidFor(s,r,m).ok)))break}
+  s.offers=best;s.hotTurn=hot}
+/* CPU：道の接続判定とライバルの動きを読んで選ぶ */
+function bCpuPick(s,me){
+  const O=s.offers,act=bActive(s),rivals=act.filter(r=>r.id!==me.id),dist=s.cfg.dist;
+  const V={};act.forEach(r=>{V[r.id]=O.map((m,i)=>bValidFor(s,r,m).ok?i:-1).filter(i=>i>=0)});
+  const mine=V[me.id],myN=s.road[me.id].n;
+  const pOf=(r,i)=>V[r.id].includes(i)?1/V[r.id].length:0;
+  const pFree=i=>rivals.reduce((p,r)=>p*(1-pOf(r,i)),1);
+  /* リーチ中のライバルがいたら、邪魔をするかどうか */
+  const threat=rivals.filter(r=>s.road[r.id].n>=dist-1&&V[r.id].length).sort((a,b)=>V[a.id].length-V[b.id].length)[0];
+  const blockPick=()=>{let bi=-1,bp=-1;V[threat.id].forEach(i=>{const p=pOf(threat,i)+Math.random()*.05;if(p>bp){bp=p;bi=i}});return bi};
+  if(!mine.length){if(threat)return blockPick();return Math.random()*O.length|0}
+  const sc=mine.map(i=>{const t=bValidFor(s,me,O[i]);let v=pFree(i);
+    if(myN>=dist-1)return{i,w:v*v+.02};
+    v*=1+.12*(t.ex.length-1);return{i,w:Math.pow(v,2.2)+.02}});
+  if(threat&&myN<dist-1&&Math.random()<.45)return blockPick();
+  let tot=sc.reduce((a,b)=>a+b.w,0),x=Math.random()*tot;
+  for(const e of sc){x-=e.w;if(x<=0)return e.i}
+  return sc[sc.length-1].i}
+function bNewTurn(s){
+  s.tn=(s.tn||0)+1;s.picks={};s.res=null;bGenOffers(s);
+  bActive(s).filter(r=>r.cpu).forEach(r=>{s.picks[r.id]=bCpuPick(s,r)});
+  s.phase='pick'}
+function bResolve(s){
+  const O=s.offers,act=bActive(s),cnt={};
+  act.forEach(r=>{const k=s.picks[r.id];if(typeof k==='number'&&k>=0)cnt[k]=(cnt[k]||0)+1});
+  const out=[];
+  act.forEach(r=>{const k=s.picks[r.id],rd=s.road[r.id];
+    if(typeof k!=='number'||k<0){out.push({id:r.id,idx:-1,st:'none'});return}
+    if(cnt[k]>1){out.push({id:r.id,idx:k,st:'dup'});return}
+    const t=bThrough(O[k],rd.ex);
+    if(t.ok){rd.n++;rd.tiles.push({m:O[k],r:t.reach});rd.ex=t.ex;out.push({id:r.id,idx:k,st:'ok'})}
+    else out.push({id:r.id,idx:k,st:'sink'})});
+  s.res={t:Date.now(),tn:s.tn,offers:O.slice(),out,hot:!!s.hotTurn};
+  const nm=id=>(bRacers(s).find(r=>r.id===id)||{}).name||'?';
+  s.log=(s.log||[]).concat(['── ターン'+s.tn].concat(out.map(o=>nm(o.id)+'：'+({ok:'ブロック'+(o.idx+1)+'を獲得→つながった！',sink:'ブロック'+(o.idx+1)+'を獲得→沈んだ…',dup:'ブロック'+(o.idx+1)+'で「かぶり」',none:'選ばなかった'}[o.st])))).slice(-90);
+  const win=act.filter(r=>s.road[r.id].n>=s.cfg.dist);
+  if(win.length){s.phase='over';s.winners=win.map(r=>r.id);s.winner=win.map(r=>r.name).join('、');s.log.push('🏆 '+s.winner+' がゴール！')}
+  else s.phase='reveal'}
+function bTryResolve(s){
+  if(s.phase!=='pick')return;
+  if(bHumans(s).every(p=>typeof s.picks[p.id]==='number'))bResolve(s)}
+function bStart(s){
+  const hs=bHumans(s);s.players=hs;
+  const need=Math.max(0,B_MAXP-hs.length);
+  s.cpus=[...Array(need).keys()].map(i=>({id:'cpu'+(i+1),name:'CPU'+(i+1),cpu:true}));
+  s.order=hs.map(p=>p.id).concat(s.cpus.map(c=>c.id));
+  s.road={};const rows=shuffle([0,1,2,0,1,2]);
+  s.order.forEach((id,i)=>{const r0=rows[i%6];s.road[id]={n:0,tiles:[],ex:[r0],r0}});
+  s.tn=0;s.hot=[];s.winners=[];s.winner='';s.res=null;s.picks={};
+  s.log=['── ゲーム開始（人間'+hs.length+'人＋CPU'+need+'人・ゴールまで'+s.cfg.dist+'ブロック）'];
+  bNewTurn(s)}
+
+/* ===================== 🧱 ブロックロード ===================== */
+const BCOL=['#e76f51','#4fb3a5','#e9c46a','#7d9bf5','#b983d6'];
+const B_REV_MS=9000,bCirc=['①','②','③','④','⑤','⑥'];
+let bsel=-1,bKey='',bStart0=0,bBusy=false,bConfT=0;
+function newBlock(c){return{code:c,game:'block',host:me,phase:'lobby',players:[mk(0)],cpus:[],order:[],road:{},log:[],cfg:{dist:6,sec:0},tn:0,picks:{},offers:[],res:null,hot:[],winners:[],winner:''}}
+function bReset(s){s.players=s.players.filter(p=>!p.left);s.cpus=[];s.order=[];s.road={};s.picks={};s.res=null;s.offers=[];s.tn=0;s.hot=[];s.phase='lobby';s.winners=[];s.winner='';s.log=[]}
+function blockLeave(s,i,kick){const p=s.players[i];
+  if(s.phase==='lobby'){s.players.splice(i,1);if(s.host===p.id&&s.players.length)s.host=s.players[0].id;return}
+  p.left=true;if(s.picks)delete s.picks[p.id];
+  s.log=(s.log||[]).concat(p.name+(kick==='dc'?' の接続が切れた（脱落）':kick?' が強制退出させられた':' が退出した'));
+  if(s.host===p.id){const h=s.players.find(q=>!q.left);if(h)s.host=h.id}
+  if(!bHumans(s).length){bReset(s);return}
+  if(s.phase==='pick')bTryResolve(s)}
+function bpick(i){const tn=S.tn;act(s=>{if(s.phase!=='pick'||s.tn!==tn)return false;const p=s.players.find(q=>q.id===me);
+  if(!p||p.left||typeof s.picks[me]==='number'||!(i>=0&&i<s.offers.length))return false;s.picks[me]=i;bTryResolve(s)})}
+function bnext(tn){act(s=>{if(s.phase!=='reveal'||s.tn!==tn)return false;bNewTurn(s)})}
+function bforce(){const tn=S.tn;act(s=>{if(s.host!==me||s.phase!=='pick'||s.tn!==tn)return false;
+  bHumans(s).forEach(p=>{if(typeof s.picks[p.id]!=='number')s.picks[p.id]=-1});bTryResolve(s)})}
+function bgo(){act(s=>{if(s.game!=='block'||s.host!==me||s.phase!=='lobby'||!bHumans(s).length)return false;bStart(s)})}
+function bcfg(k,v){act(s=>{if(s.host!==me||s.phase!=='lobby')return false;s.cfg[k]=v})}
+function bblobby(){act(s=>{if(s.host!==me)return false;bReset(s)})}
+function bchoose(i){bsel=i;render()}
+function bSync(){const k=S.tn+':'+S.phase;if(k!==bKey){bKey=k;bStart0=Date.now();bsel=-1}}
+const bName=id=>(bRacers(S).find(r=>r.id===id)||{}).name||'?';
+const bIdx=id=>Math.max(0,(S.order||[]).indexOf(id));
+const bLeft=()=>Math.max(0,Math.ceil(S.cfg.sec-(Date.now()-bStart0)/1000));
+setInterval(()=>{if(!S||!ref||S.game!=='block')return;bSync();const host=S.host===me;
+  if(S.phase==='pick'&&S.cfg.sec){const r=bLeft(),t=$('#btimer');if(t)t.textContent=r;
+    if(r<=0&&host&&!bBusy){bBusy=true;bforce();setTimeout(()=>{bBusy=false},3000)}}
+  else if(S.phase==='reveal'&&host&&!bBusy&&Date.now()-bStart0>B_REV_MS){bBusy=true;bnext(S.tn);setTimeout(()=>{bBusy=false},2500)}},500);
+/* 3×3ブロックの絵。reach＝色を付けるマス、ent＝入口にする行（矢印を出す） */
+function bGrid(m,o){let c='';
+  for(let r=0;r<3;r++)for(let k=0;k<3;k++){const b=r*3+k,f=m>>b&1,re=o.reach!=null&&(o.reach>>b&1);
+    c+=`<i class="${f?'bc1':'bc0'}"${f&&re?` style="background:${o.col}"`:''}></i>`}
+  const ent=o.ent?`<div class="bca">${[0,1,2].map(r=>`<b class="${o.ent.includes(r)?'on':''}">▶</b>`).join('')}</div>`:'';
+  return`<div class="bcw">${ent}<div class="bcg">${c}</div></div>`}
+/* 1人分の道（左＝スタート、右＝ゴール）。点線の枠が「次のブロックの入口」 */
+function bTrackSVG(r,i){const rd=S.road[r.id],D=S.cfg.dist,col=BCOL[i%5],cs=10,g=1.4,W=3*D+2;
+  const rc=(x,y,cl,st)=>`<rect class="${cl}" x="${x*cs+g/2}" y="${y*cs+g/2}" width="${cs-g}" height="${cs-g}" rx="1.8"${st?` style="${st}"`:''}/>`;
+  let h=`<svg class="bkt" viewBox="0 0 ${W*cs} ${3*cs}" preserveAspectRatio="xMinYMid meet" role="img" aria-label="${esc(r.name)}の道 ${rd.n}/${D}">`;
+  for(let y=0;y<3;y++)h+=y===rd.r0?rc(0,y,'tc-s','fill:'+col):rc(0,y,'tc-e');
+  h+=`<text class="tc-t" x="${cs/2}" y="${rd.r0*cs+cs/2+2.4}" text-anchor="middle">S</text>`;
+  for(let k=0;k<D;k++){const t=rd.tiles[k];
+    for(let y=0;y<3;y++)for(let x=0;x<3;x++){const b=y*3+x,X=1+3*k+x;
+      if(t&&(t.m>>b&1))h+=(t.r>>b&1)?rc(X,y,'tc-c','fill:'+col):rc(X,y,'tc-d');else h+=rc(X,y,'tc-e')}}
+  for(let y=0;y<3;y++)h+=rc(W-1,y,y%2?'tc-g2':'tc-g1');
+  if(!r.left&&rd.n<D)rd.ex.forEach(y=>{h+=`<rect class="tc-in" x="${(1+3*rd.n)*cs+g/2}" y="${y*cs+g/2}" width="${cs-g}" height="${cs-g}" rx="1.8"/>`});
+  return h+'</svg>'}
+function bAvInner(r,col){const x=!r.cpu&&em[r.id]&&em[r.id].t>Date.now()?em[r.id].e:'',an=x==='shake'?'shake':x==='nod'?'nod':x?'bounce':'',bub=x==='shake'?'🙅':x==='nod'?'🙆':x;
+  return`<div class="bub">${bub?`<span class="${[...bub].length>2?'txt':''}">${esc(bub)}</span>`:''}</div><div class="head ${an} ${r.img?'im':''}" style="--c:${col};${r.img?'background-image:url('+r.img+')':''}">${r.img?'':'<i></i><i></i><b></b>'}</div><div class="nm">${r.cpu?'🤖':''}${esc(r.name)}${S.host===r.id?'👑':''}</div>${r.cpu?'':kickBtn(r)}`}
+function bStatus(r){if(r.left)return'🚪 退出';const rd=S.road[r.id],pg=(r.id===me?'あなた　':'')+rd.n+'/'+S.cfg.dist;
+  if(S.phase==='pick')return pg+'　'+(typeof S.picks[r.id]==='number'?'✅ 選択済み':'⌛ 考え中…');
+  const o=S.res&&S.res.out.find(x=>x.id===r.id);
+  return pg+(o?'　'+({ok:'✅ つながった！',sink:'🌊 沈んだ…',dup:'💥 かぶり',none:'💤 選ばず'}[o.st]):'')}
+function bRows(){return bRacers(S).map((r,i)=>{const pend=S.phase==='pick'&&!r.cpu&&!r.left&&typeof S.picks[r.id]!=='number';
+  return`<div class="bkr ${r.left?'off':''} ${r.id===me?'mine':''}"><div class="pl ${pend?'turn':''}">${bAvInner(r,BCOL[i%5])}</div><div class="bkq">${bTrackSVG(r,i)}<div class="sm bks">${bStatus(r)}</div></div></div>`}).join('')}
+function bOffers(mp,host){const rd=mp&&!mp.left?S.road[me]:null,done=!!rd&&typeof S.picks[me]==='number',can=!!rd&&!done,col=BCOL[bIdx(me)%5];
+  const cards=S.offers.map((m,i)=>{const t=rd?bThrough(m,rd.ex):null,pk=done&&S.picks[me]===i,sl=can&&bsel===i;
+    return`<div class="bcard ${pk||sl?'sel':''} ${done&&!pk?'dim':''} ${can?'':'ro'}" ${can?`onclick="bchoose(${i})"`:''}><div class="bcn">${bCirc[i]}</div>${bGrid(m,{reach:t&&t.ok?t.reach:null,col,ent:rd?rd.ex:null})}${t?`<div class="sm ${t.ok?'bok':'bng'}">${t.ok?'✅ つながる':'🌊 沈む'}</div>`:''}</div>`}).join('');
+  const wait=bHumans(S).filter(p=>typeof S.picks[p.id]!=='number').map(p=>esc(p.name));
+  return`<div class="box"><b>🧱 ブロックを1つ選ぶ（${S.offers.length}種類）</b><div class="sm" style="margin-top:2px">▶は、あなたの道の入口の高さです。同じブロックを選んだ人がいると「かぶり」で無効になります。</div><div class="bcs">${cards}</div>
+  <div class="row" style="justify-content:center">${can?`<button class="p" ${bsel<0?'disabled':''} onclick="bpick(bsel)">${bsel<0?'ブロックを選んでください':bCirc[bsel]+' に決める'}</button>`:done?'<span class="sm" style="font-size:14px">✅ 選択しました。みんなの選択を待っています…</span>':'<span class="sm">観戦中です</span>'}${host?'<button onclick="bforce()">⏩ 未選択の人を飛ばして進める</button>':''}</div>
+  ${wait.length?`<div class="sm" style="text-align:center;margin-top:6px">⌛ 待っている人：${wait.join('、')}</div>`:''}</div>`}
+function bResult(host){const r=S.res;if(!r)return'';
+  const cards=r.offers.map((m,i)=>{const ps=r.out.filter(o=>o.idx===i),st=ps.length>1?'dup':ps.length===1?ps[0].st:'none';let o={col:'',reach:null};
+    if(st==='ok'){const rd=S.road[ps[0].id],t=rd.tiles[rd.tiles.length-1];o={reach:t.r,col:BCOL[bIdx(ps[0].id)%5]}}
+    const chips=ps.map(x=>`<span class="chip" style="background:${BCOL[bIdx(x.id)%5]}">${esc([...bName(x.id)].slice(0,4).join(''))}</span>`).join('');
+    return`<div class="bcard rv ${st}" style="--d:${(i*.15).toFixed(2)}s"><div class="bcn">${bCirc[i]}</div>${bGrid(m,o)}<div class="bchips">${chips||'<span class="sm">—</span>'}</div><div class="sm">${{ok:'✅ つながった',sink:'🌊 沈んだ',dup:'💥 かぶり',none:'誰も選ばず'}[st]}</div></div>`}).join('');
+  return`<div class="box"><b>🎲 ターン${r.tn}の結果</b>${r.hot?'<div class="sm">🔥 みんなが欲しがりそうなブロックが出たターンでした</div>':''}<div class="bcs">${cards}</div>
+  ${S.phase==='reveal'?`<div class="row" style="justify-content:center">${host?`<button class="p" onclick="bnext(${S.tn})">次のターンへ</button>`:'<span class="sm">まもなく次のターンが始まります…</span>'}</div>`:''}</div>`}
+function bWinBox(host){const w=S.winners||[],fx=bConfT!==S.res.t?(bConfT=S.res.t,cfHTML(0)):'';
+  return`<div class="box" style="text-align:center">${fx}<div class="wfx" style="--d:0s"><div class="wtro2">🏆</div><div class="wnm">${esc(S.winner)}</div><div class="wsub2">${w.length>1?'が同時ゴール！ 同時優勝！':'の勝利！'}</div></div>${w.includes(me)?'<div class="big">🎉 あなたの勝ち！</div>':''}<div class="row" style="justify-content:center;margin-top:10px">${host?'<button class="p" onclick="bblobby()">ロビーへ戻る</button>':'<span class="sm">ホストがロビーに戻します</span>'}</div></div>`}
+function bAv(p,col){const x=em[p.id]&&em[p.id].t>Date.now()?em[p.id].e:'',an=x==='shake'?'shake':x==='nod'?'nod':x?'bounce':'',bub=x==='shake'?'🙅':x==='nod'?'🙆':x;
+  return`<div class="pl"><div class="bub">${bub?`<span class="${[...bub].length>2?'txt':''}">${esc(bub)}</span>`:''}</div><div class="head ${an} ${p.img?'im':''}" style="--c:${col};${p.img?'background-image:url('+p.img+')':''}">${p.img?'':'<i></i><i></i><b></b>'}</div><div class="nm">${esc(p.name)}${S.host===p.id?'👑':''}${p.id===me?'（あなた）':''}</div>${kickBtn(p)}</div>`}
+function bLobbyHTML(){const host=S.host===me,hs=bHumans(S),N=hs.length,need=Math.max(0,B_MAXP-N),cf=S.cfg;
+  const ph=[...Array(need).keys()].map(()=>'<div class="pl" style="opacity:.5"><div class="head" style="--c:#b8b0a4"><i></i><i></i><b></b></div><div class="nm">🤖 CPU</div></div>').join('');
+  const dsel=host?`<select onchange="bcfg('dist',+this.value)">${B_DISTS.map(d=>`<option value="${d}" ${cf.dist===d?'selected':''}>${d}ブロック</option>`).join('')}</select>`:`<b>${cf.dist}ブロック</b>`;
+  const tsel=host?`<select onchange="bcfg('sec',+this.value)">${B_SECS.map(d=>`<option value="${d}" ${cf.sec===d?'selected':''}>${d?d+'秒':'制限なし'}</option>`).join('')}</select>`:`<b>${cf.sec?cf.sec+'秒':'制限なし'}</b>`;
+  return`<div class="box"><div class="sm" style="text-align:center">ルームコード（友だちに伝えてください）</div><div class="code">${esc(S.code)}</div></div>
+  <div class="box"><div class="wg">${hs.map((p,i)=>bAv(p,BCOL[i%5])).join('')}${ph}</div><div class="sm" style="text-align:center;margin-top:8px;font-size:14px">参加 ${N}/${B_MAXP}人${need?'　（足りない'+need+'人分は、開始時にCPUが入ります）':'　（満員）'}</div></div>${banBox()}
+  <div class="box"><b>⚙ 設定</b>${host?'':' <span class="sm">（ホストが調整します）</span>'}
+   <div class="row" style="margin-top:8px"><span>ゴールまでの距離</span>${dsel}<span class="sm">目安：約${Math.round(cf.dist*1.7)}ターン</span></div>
+   <div class="row" style="margin-top:8px"><span>1ターンの制限時間</span>${tsel}</div></div>
+  <div class="box row" style="justify-content:center">${host?`<button class="p" onclick="bgo()">ゲーム開始</button>`:'<span class="sm">ホストの開始を待っています…</span>'}<button onclick="showRules()">📖 ルール</button></div>`}
+function renderBlock(){bSync();
+  const ph=S.phase,host=S.host===me,mp=S.players.find(p=>p.id===me);
+  let h=msg?`<div class="box" style="color:var(--acc)">${esc(msg)}</div>`:'';
+  if(ph==='lobby')h+=bLobbyHTML();
+  else{
+    const sub={pick:'欲しいブロックを1つ選んでください（かぶったら無効！）',reveal:'結果発表',over:'決着！'}[ph]||'';
+    h+=`<div class="box" style="text-align:center"><div class="big" style="margin:0">🧱 ターン <b>${S.tn}</b>　🏁 ゴール <b>${S.cfg.dist}</b>ブロック${ph==='pick'&&S.cfg.sec?'　⏱ <b id="btimer">'+bLeft()+'</b>':''}</div><div class="sm">${sub}</div></div>`;
+    if(ph==='over')h+=bWinBox(host);
+    h+=`<div class="box">${bRows()}</div>`;
+    h+=ph==='pick'?bOffers(mp,host):bResult(host)}
+  app.innerHTML=h;
+  const gl=$('#glog');gl.innerHTML=(S.log||[]).map(x=>'<div>'+esc(x)+'</div>').join('');gl.scrollTop=gl.scrollHeight}
+
+function showRules(){const g=ref&&S?(S.game==='block'?'block':S.game==='wolf'?(S.mode==='one'?'one':'wolf'):'liar'):gsel;['liar','wolf','one','block'].forEach(k=>{$('#rl-'+k).style.display=k===g?'':'none'});$('#rules').style.display='flex'}
 function render(){
- const inRoom=!!(ref&&S);document.body.classList.toggle('inroom',inRoom);sdRoom(inRoom);$('#bar').style.display=inRoom?'':'none';$('#tb').style.display=inRoom?'flex':'none';$('#ttl').textContent=inRoom?(S.game==='wolf'?(S.mode==='one'?'🌙 ワンナイト人狼':'🐺 人狼'):'🃏 ライアーズ・デッキ'):'🎲 ゲームルーム';$('#bar').className='box'+(inRoom&&S.game==='wolf'?' wolf':'');if(!(inRoom&&S.game==='wolf'))$('#chsel').style.display='none';$('#lcol').style.display=inRoom?'':'none';$('#rcol').style.display=inRoom?'':'none';$('.wrap').className=inRoom?'wrap':'wrap solo';$('#lvb').textContent=(inRoom&&S.phase!=='lobby')?(S.host===me?'🛑 やめる':'🚪 抜ける'):'🚪 退出';if(lv&&inRoom&&lvMode!==lvExpect())lv=false;
-  if(lv&&inRoom){const T={game:['ゲームをやめますか？','「はい」を押すと、全員がロビーに戻ります。'],quit:['ゲームから抜けますか？','「はい」を押すと、あなただけがこのルームから退出します（ゲーム中の場合は死亡扱いになります）。他の人はそのまま続けられます。'],lobby:['ルームを退出しますか？','「はい」を押すと、このルームから退出します。']}[lvMode]||['',''];$('#lvt').textContent=T[0];$('#lvs').textContent=T[1]}
+ const inRoom=!!(ref&&S);document.body.classList.toggle('inroom',inRoom);sdRoom(inRoom);$('#bar').style.display=inRoom?'':'none';$('#tb').style.display=inRoom?'flex':'none';$('#ttl').textContent=inRoom?(S.game==='block'?'🧱 ブロックロード':S.game==='wolf'?(S.mode==='one'?'🌙 ワンナイト人狼':'🐺 人狼'):'🃏 ライアーズ・デッキ'):'🎲 ゲームルーム';$('#bar').className='box'+(inRoom&&S.game==='wolf'?' wolf':'');if(!(inRoom&&S.game==='wolf'))$('#chsel').style.display='none';$('#lcol').style.display=inRoom?'':'none';$('#rcol').style.display=inRoom?'':'none';$('.wrap').className=inRoom?'wrap':'wrap solo';$('#lvb').textContent=(inRoom&&S.phase!=='lobby')?(S.host===me?'🛑 やめる':'🚪 抜ける'):'🚪 退出';if(lv&&inRoom&&lvMode!==lvExpect())lv=false;
+  if(lv&&inRoom){const T={game:['ゲームをやめますか？','「はい」を押すと、全員がロビーに戻ります。'],quit:['ゲームから抜けますか？','「はい」を押すと、あなただけがこのルームから退出します（ゲーム中の場合は死亡扱いになります）。他の人はそのまま続けられます。'],lobby:['ルームを退出しますか？','「はい」を押すと、このルームから退出します。']}[lvMode]||['',''];$('#lvt').textContent=T[0];$('#lvs').textContent=(S.game==='block'?T[1].replace('死亡扱い','脱落扱い'):T[1])}
  $('#lvc').style.display=lv&&inRoom?'flex':'none';
  if(!db){app.innerHTML='<div class="box"><b>Supabaseの設定がまだです。</b><div class="sm" style="font-size:14px;margin-top:6px"><code>supabase-config.js</code> の <code>SUPABASE_URL</code> と <code>SUPABASE_ANON_KEY</code> を、自分のSupabaseプロジェクトの値に書き換えてください。手順は README.md にあります。</div></div>';return}
  if(!ref||!S){app.innerHTML=`<div class="box"><b>名前</b><input id="nm" maxlength="10" placeholder="あなたの名前" value="${esc(myName)}" oninput="myName=this.value"><b style="display:block;margin-top:6px">顔画像（任意）</b><div class="row" style="margin:6px 0;flex-wrap:nowrap;min-width:0"><div class="head ${myImg?'im':''}" style="--c:#b8b0a4;flex:none;margin:0;${myImg?'background-image:url('+myImg+')':''}">${myImg?'':'<i></i><i></i><b></b>'}</div><label class="fbtn">${myImg?'📷 画像を変更':'📷 画像を選ぶ'}<input type="file" id="fi" accept="image/*" onchange="pickImg(this.files[0])" hidden></label>${myImg?'<button style="flex:none" onclick="myImg=\'\';saveImg();render()">削除</button>':''}</div><div class="sm" style="margin-bottom:8px">画像を選ぶと、その顔がリアクションで動きます。選ばない場合は標準の顔です。</div>
-  <b style="display:block;margin-top:6px">ゲームの種類</b><select style="width:100%;margin:6px 0 10px" onchange="gsel=this.value;render()"><option value="liar" ${gsel==='liar'?'selected':''}>🃏 ライアーズ・デッキ（2〜4人）</option><option value="wolf" ${gsel==='wolf'?'selected':''}>🐺 人狼（4〜20人）</option><option value="one" ${gsel==='one'?'selected':''}>🌙 ワンナイト人狼（3〜6人）</option></select><button class="p" onclick="enter(rc(),true,gsel)">ルームを作る（ホスト）</button></div>
+  <b style="display:block;margin-top:6px">ゲームの種類</b><select style="width:100%;margin:6px 0 10px" onchange="gsel=this.value;render()"><option value="liar" ${gsel==='liar'?'selected':''}>🃏 ライアーズ・デッキ（2〜4人）</option><option value="wolf" ${gsel==='wolf'?'selected':''}>🐺 人狼（4〜20人）</option><option value="one" ${gsel==='one'?'selected':''}>🌙 ワンナイト人狼（3〜6人）</option><option value="block" ${gsel==='block'?'selected':''}>🧱 ブロックロード（〜5人・CPUあり）</option></select><button class="p" onclick="enter(rc(),true,gsel)">ルームを作る（ホスト）</button></div>
   <div class="box"><b>ルームコードで入る</b><input id="cd" maxlength="4" placeholder="例：AB3K" style="text-transform:uppercase"><button onclick="enter($('#cd').value.trim().toUpperCase(),false)">入室</button></div>
-  <div class="box sm">${gsel==='one'?'3〜6人で遊ぶワンナイト人狼です。配役は固定（市民・占い師・怪盗・人狼2）で、夜は一度だけ。人狼が場札に隠れた「平和村」のこともあります。詳しくは「📖 ルール」を見てください。':gsel==='wolf'?'4〜20人で遊ぶ人狼です。人数ごとに市民陣営・人狼陣営の枚数が決まっていて、ホストは役職市民を外したり、8人以上の偶数なら第三陣営を入れたりできます。詳しくは「📖 ルール」を見てください。':'Q・K・A 各6枚＋ジョーカー2枚。お題の絵柄として伏せて最大3枚出し、嘘だと思ったら次の人が「嘘だ！」。外れた方がロシアンルーレット。最後の1人が勝者です。🃏はお題として何にでも扱えます。'}</div>${msg?`<div class="box" style="color:var(--acc)">${esc(msg)}</div>`:''}`;return}
+  <div class="box sm">${gsel==='block'?'ブロックを奪い合いながら、自分の道をつないでゴールを目指す最大5人のレースです。同じブロックを選ぶと「かぶり」で無効、道につながらないブロックは沈みます。足りない人数はCPUが入ります。詳しくは「📖 ルール」を見てください。':gsel==='one'?'3〜6人で遊ぶワンナイト人狼です。配役は固定（市民・占い師・怪盗・人狼2）で、夜は一度だけ。人狼が場札に隠れた「平和村」のこともあります。詳しくは「📖 ルール」を見てください。':gsel==='wolf'?'4〜20人で遊ぶ人狼です。人数ごとに市民陣営・人狼陣営の枚数が決まっていて、ホストは役職市民を外したり、8人以上の偶数なら第三陣営を入れたりできます。詳しくは「📖 ルール」を見てください。':'Q・K・A 各6枚＋ジョーカー2枚。お題の絵柄として伏せて最大3枚出し、嘘だと思ったら次の人が「嘘だ！」。外れた方がロシアンルーレット。最後の1人が勝者です。🃏はお題として何にでも扱えます。'}</div>${msg?`<div class="box" style="color:var(--acc)">${esc(msg)}</div>`:''}`;return}
+ if(S.game==='block'){renderBlock();return}
  if(S.game==='wolf'){renderWolf();return}
  const me_i=S.players.findIndex(p=>p.id===me),mp=S.players[me_i];
  let h=msg?`<div class="box" style="color:var(--acc)">${esc(msg)}</div>`:'';
@@ -910,7 +1150,7 @@ function hbCheck(){
  hbJudging=true;
  act(s=>{let ch=false;
   for(const d of dead){const i=s.players.findIndex(q=>q.id===d.id);if(i<0||s.players[i].left)continue;
-   if(s.game==='wolf')wolfLeave(s,i,'dc');else liarLeave(s,i,'dc');ch=true}
+   if(s.game==='block')blockLeave(s,i,'dc');else if(s.game==='wolf')wolfLeave(s,i,'dc');else liarLeave(s,i,'dc');ch=true}
   if(!ch)return false}).finally(()=>{hbJudging=false})}
 /* タブを閉じる／再読み込みのときは keepalive 付きで「さようなら」を送る（アプリ切替などで一時的に隠れただけの場合は送らない） */
 function hbBye(){
